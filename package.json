@@ -1,0 +1,132 @@
+{
+  "name": "vs-browser",
+  "displayName": "VS Browser",
+  "description": "Lightweight, security-first embedded browser for VS Code and Antigravity using isolated system Chromium via CDP and sandboxed localhost iframes.",
+  "version": "0.1.0",
+  "publisher": "wrdnika",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wrdnika/vs-browser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wrdnika/vs-browser/issues"
+  },
+  "homepage": "https://github.com/wrdnika/vs-browser#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "browser",
+    "webview",
+    "cdp",
+    "security",
+    "preview",
+    "antigravity"
+  ],
+  "activationEvents": [
+    "onCommand:vsBrowser.open",
+    "onCommand:vsBrowser.openUrl",
+    "onCommand:vsBrowser.wipeSession"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsBrowser.open",
+        "title": "Open Browser",
+        "category": "VS Browser"
+      },
+      {
+        "command": "vsBrowser.openUrl",
+        "title": "Open URL...",
+        "category": "VS Browser"
+      },
+      {
+        "command": "vsBrowser.wipeSession",
+        "title": "Wipe Session Data",
+        "category": "VS Browser"
+      }
+    ],
+    "configuration": {
+      "title": "VS Browser",
+      "properties": {
+        "vsBrowser.homeUrl": {
+          "type": "string",
+          "default": "https://duckduckgo.com",
+          "description": "Default URL opened when launching VS Browser."
+        },
+        "vsBrowser.renderMode": {
+          "type": "string",
+          "enum": [
+            "hybrid",
+            "cdp",
+            "iframe"
+          ],
+          "enumDescriptions": [
+            "Use lightweight sandboxed iframe for localhost and isolated CDP browser for public sites.",
+            "Always use an isolated CDP browser process.",
+            "Always use a sandboxed iframe (lightest, but sites with X-Frame-Options will refuse to load)."
+          ],
+          "default": "hybrid",
+          "description": "Rendering engine mode."
+        },
+        "vsBrowser.sessionMode": {
+          "type": "string",
+          "enum": [
+            "incognito",
+            "persistent"
+          ],
+          "enumDescriptions": [
+            "Ephemeral temporary profile deleted automatically when the panel closes.",
+            "Isolated profile stored in extension storage (never touches your main browser profile)."
+          ],
+          "default": "incognito",
+          "description": "Browser session storage mode."
+        },
+        "vsBrowser.allowPrivateNetwork": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow navigation to private/LAN IP ranges (10.x, 172.16.x, 192.168.x). Localhost (127.0.0.1/::1) is always permitted."
+        },
+        "vsBrowser.allowHttp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow unencrypted HTTP URLs (displays a security warning). Set to false to enforce HTTPS except localhost."
+        },
+        "vsBrowser.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to a Chrome, Edge, or Chromium binary. Leave empty for automatic detection."
+        },
+        "vsBrowser.screencastQuality": {
+          "type": "number",
+          "default": 75,
+          "minimum": 30,
+          "maximum": 95,
+          "description": "JPEG quality (30-95) for CDP screencast frames."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "node esbuild.config.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}
